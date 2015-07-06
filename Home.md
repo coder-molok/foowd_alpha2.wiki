@@ -6,9 +6,9 @@
 Tutte le operazioni si svolgono intorno all'offerta . 
 L'offerta viene creata da un utente produttore. L'offerta ha una quantita minima per permettere la ordine con invio. 
 Una quantita massima inviabile.
-La quantit‡ massima cioË la disponibilit‡ di prodotto, se le *preferenze* per l'offerta raggiungono il massimo, nessun utente potr‡ pi˘ visualizzare la tale offerta nÈ quindi inserire una preferenza per quel prodotto.
+La quantit√† massima cio√® la disponibilit√† di prodotto, se le *preferenze* per l'offerta raggiungono il massimo, nessun utente potr√† pi√π visualizzare la tale offerta n√© quindi inserire una preferenza per quel prodotto.
 
-Ad ogni offerta eø possibile associare N tags utili alla ricerca.
+Ad ogni offerta e' possibile associare N tags utili alla ricerca.
 
 
 ## Preferenze 
@@ -25,30 +25,30 @@ Le preferenze sono espresse indicando da una a n quote. La *quota* e' la quantit
 
 Lo scopo del gruppo e' quello di permettere l'organizzazione per la ordine.
 Alla creazione dell'offerta viene creato un gruppo corrispondente non acora attivos
-La ordine Ë gli utenti del gruppo (inseriti nel gruppo per la preferenza) possono inserirsi per la quantita inserita nella preferenza o anche per meno.
-Fino a quando l ordine Ë attivo gli utenti si aggiungono e si tolgono e possono modificare la quantita.
-Una volta conluso si invia l'ordine la ordine passa in stato Concluso e si inibisce la possibilit‡ di togliersi e inserirsi.
+La ordine √® gli utenti del gruppo (inseriti nel gruppo per la preferenza) possono inserirsi per la quantita inserita nella preferenza o anche per meno.
+Fino a quando l ordine √® attivo gli utenti si aggiungono e si tolgono e possono modificare la quantita.
+Una volta conluso si invia l'ordine la ordine passa in stato Concluso e si inibisce la possibilit√† di togliersi e inserirsi.
 
 
 I gruppi vengono creati  cercando di aggragare utenti localmente vicini che hanno espresso preferenze sufficienti a creare un ordine per piu di un offerta.
 Per ogni offerta possono essere creati N gruppi. Ogni gruppo puo fare riferimento a piu di un offerta. Ogni gruppo puo arrivare ad una solo ordine. 
 
 
-Per ora l'idea Ë di creare un'unico gruppo automaticamente riferito ad una sola offerta:
+Per ora l'idea √® di creare un'unico gruppo automaticamente riferito ad una sola offerta:
 arrivati ad un numero minimo di preferenze (*da definire algoritmo per il calcolo di questo minimo*) per un offerta viene attivato il gruppo corrispondete gruppo che sara visibile solo a tutti gli utenti che hanno espresso preferenza.
 
 
 Ogni gruppo deve eleggere un capo gruppo che si occupa della spedizione.
-Il capogruppo viene proposto gi‡ dal sistema, resta modificabile.
+Il capogruppo viene proposto gi√† dal sistema, resta modificabile.
 
 # Struttura Piattaforma
 
 
 Di seguito la descrizione tecnica della struttura della piattaforma, le informazioni contenute in questa pagina non sono per dare un idea
-generale di come Ë implmentata la piattafroma per dettagli tecnivi vedi [Tutorial Sviluppo](https://github.com/coder-molok/foowd_alpha2/wiki/Tutorial_Sviluppo_Amministrazione)
-La piattaforma Ë coposta da due moduli principali:
+generale di come √® implmentata la piattafroma per dettagli tecnivi vedi [Tutorial Sviluppo](https://github.com/coder-molok/foowd_alpha2/wiki/Tutorial-Sviluppo)
+La piattaforma √® coposta da due moduli principali:
 
-1. Il primo che implementa le funzionalit‡ di base di creazione e gestione delløofferta
+1. Il primo che implementa le funzionalit√† di base di creazione e gestione dell¬øofferta
 2. Il secondo basato su piattaforma open source ELGG che ha lo scopo di fornire il supporto per utenti  e gruppi. 
 
 
@@ -57,13 +57,13 @@ La piattaforma Ë coposta da due moduli principali:
 
 
 Il modulo comprende una collezione di API per la gestione delle offerte e delle preferenze espresse su di esse.
-Le API sono implementate  al di fuori del software ELG per renderle il pi˘ possibile modulare e in futuro integrabile con diversi tipi di client.
+Le API sono implementate  al di fuori del software ELG per renderle il pi√π possibile modulare e in futuro integrabile con diversi tipi di client.
 In particolare si basano su un database a esterno a quello di ELGG e forniriscono
-delle funzionalit‡ per gestire eseguire operazioni sulle offerte.
+delle funzionalit√† per gestire eseguire operazioni sulle offerte.
 
-### Funzionalit‡ per gestione delle offerte
+### Funzionalit√† per gestione delle offerte
 
-Di seguito le funzionalit‡ base per la gestione delle offerete e 
+Di seguito le funzionalit√† base per la gestione delle offerete e 
 
 
 ### Gestione utente
