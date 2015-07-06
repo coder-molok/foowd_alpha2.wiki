@@ -1,7 +1,95 @@
 # Foowd Platform
 
+Lo scopo della piattaforma è quello di far incontrare
+
+
+
+# Funzione e Concetti Principali
+
+## Offerta
+
+Tutte le operazioni si  svolgono intorno all'offerta . L'offerta viene creata da un utente produttore. 
+L'offerta ha una quantita minima per permettere la ordine con invio e ha quantita massima inviabile.
+
+**Alla creazione dell'offerta sara' creato un gruppo corrispondente non acora attivo.**
+**La quantita minima viene usata per l algoritmo di creazione del gruppo per ordine.**
+La quantità massima cioè la disponibilità di prodotto, se le preferenze inserite  per quell'offerta raggiungono il massimo, nessun utente potrà più visualizzare la tale offerta né quindi inserire una preferenza per quel prodotto.
+
+Ad ogni offerta e¿ possibile associare N tags utili alla ricerca.
+
+
 ## Preferenze 
 
 Ogni utente puo esprimere una preferenza per un offerta.
 Le preferenze sono espresse indicando da una a n quote. La *quota* e' la quantita' minima divisibile di prodotto. Per inviare l'ordine si deve arrivare ad un numero di quote minimo, suddiviso in una o piu preferenze.
+
+
+## Produttore 
+
+
+## Gruppi
+
+
+Lo scopo del gruppo e' quello di permettere l'organizzazione per la ordine.
+La ordine è gli utenti del gruppo (inseriti nel gruppo per la preferenza) possono inserirsi per la quantita inserita nella preferenza o anche per meno.
+Fino a quando l ordine è attivo gli utenti si aggiungono e si tolgono e possono modificare la quantita.
+Una volta conluso si invia l'ordine la ordine passa in stato Concluso e si inibisce la possibilità di togliersi e inserirsi.
+
+
+I gruppi vengono creati  cercando di aggragare utenti localmente vicini che hanno espresso preferenze sufficienti a creare un ordine per piu di un offerta.
+Per ogni offerta possono essere creati N gruppi. Ogni gruppo puo fare riferimento a piu di un offerta. Ogni gruppo puo arrivare ad una solo ordine. 
+
+
+Per ora l'idea è di creare un'unico gruppo automaticamente riferito ad una sola offerta:
+arrivati ad un numero minimo di preferenze (*da definire algoritmo per il calcolo di questo minimo*) per un offerta viene attivato il gruppo corrispondete gruppo che sara visibile solo a tutti gli utenti che hanno espresso preferenza.
+
+
+Ogni gruppo deve eleggere un capo gruppo che si occupa della spedizione.
+Il capogruppo viene proposto già dal sistema, resta modificabile.
+
+# Struttura Piattaforma
+
+
+Di seguito la descrizione tecnica della struttura della piattaforma, le informazioni contenute in questa pagina non sono per dare un idea
+generale di come è implmentata la piattafroma per dettagli tecnivi vedi [Tutorial Sviluppo](https://github.com/coder-molok/foowd_alpha2/wiki/Tutorial_Sviluppo_Amministrazione)
+La piattaforma è coposta da due moduli principali:
+
+1. Il primo che implementa le funzionalità di base di creazione e gestione dell¿offerta
+2. Il secondo basato su piattaforma open source ELGG che ha lo scopo di fornire il supporto per utenti  e gruppi. 
+
+
+
+## Modulo gestione Offerta
+
+
+Il modulo comprende una collezione di API per la gestione delle offerte e delle preferenze espresse su di esse.
+Le API sono implementate  al di fuori del software ELG per renderle il più possibile modulare e in futuro integrabile con diversi tipi di client.
+In particolare si basano su un database a esterno a quello di ELGG e forniriscono
+delle funzionalità per gestire eseguire operazioni sulle offerte.
+
+### Funzionalità per gestione delle offerte
+
+Di seguito le funzionalità base per la gestione delle offerete e 
+
+
+### Gestione utente
+
+Nonostante per la gestione degli utenti ci si appoggia totalmente ad Elgg mantenimo una copia degli utenti inseriti in Elgg nel nostro DB.
+Questo per due motivi
+
+* diventa necessario legare alcune 
+
+
+
+## Plugin Elgg
+
+### Plug-in Offerte
+
+### Plug-in Utenti
+
+### Plug-in Theme
+
+
+
+
 
