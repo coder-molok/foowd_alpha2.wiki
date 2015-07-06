@@ -1,5 +1,6 @@
 # Foowd Platform
 
+
 ## Preferenze 
 
 Ogni utente puo esprimere una preferenza per un offerta.
