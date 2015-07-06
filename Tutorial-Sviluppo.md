@@ -305,7 +305,7 @@ la chiave `body` contiene un oggetto json, che rappresenta i dati utili ritornat
 
 ## Struttura Database
 
-![Struttura DB](OfferteDB.pdf)
+[Struttura DB](OfferteDB.pdf)
 
 
 #  Plugin Foowd_Offerte
