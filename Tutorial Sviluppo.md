@@ -303,6 +303,11 @@ la chiave e' `response` e dovrebbe contenere solo **TRUE** o **FALSE**.
 la chiave `body` contiene un oggetto json, che rappresenta i dati utili ritornati alla richiesta esterna (Plugin Elgg nel nostro caso).
 
 
+## Struttura Database
+
+![Struttura DB](OfferteDB.png)
+
+
 #  Plugin Foowd_Offerte
 
 tutte le richieste al servizio API vengono affidate alla classe `API`, in `classes/Foowd/`. Tale classe si basa sull'impiego di **Curl**, pertanto è necessario che il SERVER supporti tale modulo. Qualora cosi' non fosse, la classe e' stata progettata per essere facilmente riadattabile all'impiego di altri moduli (come ad esempio *HttpRequest*).
@@ -350,3 +355,5 @@ Inoltre le estensioni della classe conterranno una serie di parametri atti a svo
 per rendere piu' sinergica e coerente la validazione dei dati sia lato plugin che lato API, potrebbe essere utile creare una classe statica contenente tutti i metodi di validazione che vorremo utilizzare.
 
 Ad esempio i metodi `isCash(...)` e `isTag(...)`: definire tutte le validazioni in una sola classe da tenere sia nel server API che all'interno del plugin Elgg creerebbe un flusso di validazioni coerente.
+
+

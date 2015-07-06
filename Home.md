@@ -1,5 +1,15 @@
 # Foowd Platform
 
+## Offerte 
+
+
+Tutte le operazioni si svolgono intorno all'offerta . 
+L'offerta viene creata da un utente produttore. L'offerta ha una quantita minima per permettere la ordine con invio. 
+Una quantita massima inviabile.
+La quantità massima cioè la disponibilità di prodotto, se le *preferenze* per l'offerta raggiungono il massimo, nessun utente potrà più visualizzare la tale offerta né quindi inserire una preferenza per quel prodotto.
+
+Ad ogni offerta e¿ possibile associare N tags utili alla ricerca.
+
 
 ## Preferenze 
 
@@ -14,6 +24,7 @@ Le preferenze sono espresse indicando da una a n quote. La *quota* e' la quantit
 
 
 Lo scopo del gruppo e' quello di permettere l'organizzazione per la ordine.
+Alla creazione dell'offerta viene creato un gruppo corrispondente non acora attivos
 La ordine è gli utenti del gruppo (inseriti nel gruppo per la preferenza) possono inserirsi per la quantita inserita nella preferenza o anche per meno.
 Fino a quando l ordine è attivo gli utenti si aggiungono e si tolgono e possono modificare la quantita.
 Una volta conluso si invia l'ordine la ordine passa in stato Concluso e si inibisce la possibilità di togliersi e inserirsi.
