@@ -1,22 +1,5 @@
 # Foowd Platform
 
-Lo scopo della piattaforma è quello di far incontrare
-
-
-
-# Funzione e Concetti Principali
-
-## Offerta
-
-Tutte le operazioni si  svolgono intorno all'offerta . L'offerta viene creata da un utente produttore. 
-L'offerta ha una quantita minima per permettere la ordine con invio e ha quantita massima inviabile.
-
-**Alla creazione dell'offerta sara' creato un gruppo corrispondente non acora attivo.**
-**La quantita minima viene usata per l algoritmo di creazione del gruppo per ordine.**
-La quantità massima cioè la disponibilità di prodotto, se le preferenze inserite  per quell'offerta raggiungono il massimo, nessun utente potrà più visualizzare la tale offerta né quindi inserire una preferenza per quel prodotto.
-
-Ad ogni offerta e¿ possibile associare N tags utili alla ricerca.
-
 
 ## Preferenze 
 
