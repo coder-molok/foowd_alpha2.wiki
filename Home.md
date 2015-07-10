@@ -11,7 +11,7 @@ Ad ogni offerta e' possibile associare N tags utili alla ricerca.
 
 ### Ciclo di vita offerta
 
-Creata-> Pubblicata  -> Chiusta -> Storico
+Creata-> Pubblicata  -> Chiusa -> Storico
 
  *Da decidere: il criterio di passaggio di stati, azioni applicabili sullo stato*
 
