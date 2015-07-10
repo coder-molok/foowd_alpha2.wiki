@@ -46,11 +46,13 @@ arrivati ad un numero minimo di preferenze (*da definire algoritmo per il calcol
 Ogni gruppo deve eleggere un capo gruppo che si occupa della spedizione.
 Il capogruppo viene proposto già dal sistema, resta modificabile.
 
-## Followers vedi 3
+## Followers 
+
+vedi 3
 
 ## Creazione Ordini
 
-vedi 3 
+vedi 2
 
 # Struttura Piattaforma
 
