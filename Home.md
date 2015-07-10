@@ -2,13 +2,18 @@
 
 ## Offerte 
 
-
 Tutte le operazioni si svolgono intorno all'offerta . 
 L'offerta viene creata da un utente produttore. L'offerta ha una quantita minima per permettere la ordine con invio. 
 Una quantita massima inviabile.
 La quantità massima cioè la disponibilità di prodotto, se le *preferenze* per l'offerta raggiungono il massimo, nessun utente potrà più visualizzare la tale offerta né quindi inserire una preferenza per quel prodotto.
 
 Ad ogni offerta e' possibile associare N tags utili alla ricerca.
+
+### Ciclo di vita offerta
+
+Creata-> Pubblicata  -> Chiusta -> Storico
+
+<font style="color: red;"> Da decidere: il criterio di passaggio di stati, azioni applicabili sullo stato </font>
 
 
 ## Preferenze 
