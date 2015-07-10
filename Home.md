@@ -13,7 +13,7 @@ Ad ogni offerta e' possibile associare N tags utili alla ricerca.
 
 Creata-> Pubblicata  -> Chiusta -> Storico
 
-<font style="color: red;"> Da decidere: il criterio di passaggio di stati, azioni applicabili sullo stato </font>
+ *Da decidere: il criterio di passaggio di stati, azioni applicabili sullo stato*
 
 
 ## Preferenze 
