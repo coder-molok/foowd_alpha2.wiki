@@ -10,7 +10,7 @@ La quantità massima cioè la disponibilità di prodotto, se le *preferenze* per
 Ad ogni offerta e' possibile associare N tags utili alla ricerca.
 
 ### Ciclo di vita offerta
-
+vedi 1
 Creata-> Pubblicata  -> Chiusa -> Storico
 
  *Da decidere: il criterio di passaggio di stati, azioni applicabili sullo stato*
@@ -48,6 +48,9 @@ Il capogruppo viene proposto già dal sistema, resta modificabile.
 
 ## Followers vedi 3
 
+## Creazione Ordini
+
+vedi 3 
 
 # Struttura Piattaforma
 
