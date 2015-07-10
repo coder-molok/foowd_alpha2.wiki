@@ -30,7 +30,7 @@ Le preferenze sono espresse indicando da una a n quote. La *quota* e' la quantit
 
 Lo scopo del gruppo e' quello di permettere l'organizzazione per la ordine.
 Alla creazione dell'offerta viene creato un gruppo corrispondente non acora attivos
-La ordine è gli utenti del gruppo (inseriti nel gruppo per la preferenza) possono inserirsi per la quantita inserita nella preferenza o anche per meno.
+*La ordine è gli utenti del gruppo (inseriti nel gruppo per la preferenza) possono inserirsi per la quantita inserita nella preferenza o anche per meno.* (Vedi 4)
 Fino a quando l ordine è attivo gli utenti si aggiungono e si tolgono e possono modificare la quantita.
 Una volta conluso si invia l'ordine la ordine passa in stato Concluso e si inibisce la possibilità di togliersi e inserirsi.
 
@@ -45,6 +45,9 @@ arrivati ad un numero minimo di preferenze (*da definire algoritmo per il calcol
 
 Ogni gruppo deve eleggere un capo gruppo che si occupa della spedizione.
 Il capogruppo viene proposto già dal sistema, resta modificabile.
+
+## Followers vedi 3
+
 
 # Struttura Piattaforma
 
