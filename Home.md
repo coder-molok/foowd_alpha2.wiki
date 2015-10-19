@@ -21,6 +21,8 @@ Creata-> Pubblicata  -> Chiusa -> Storico
 Ogni utente puo esprimere una preferenza per un offerta.
 Le preferenze sono espresse indicando da una a n quote. La *quota* e' la quantita' minima divisibile di prodotto. Per inviare l'ordine si deve arrivare ad un numero di quote minimo, suddiviso in una o piu preferenze.
 
+Per ogni offerta la Quantità minima e massima sarabbo quindi multipli del valore inserito in quota.
+
 
 ## Produttore 
 
@@ -46,9 +48,9 @@ arrivati ad un numero minimo di preferenze (*da definire algoritmo per il calcol
 Ogni gruppo deve eleggere un capo gruppo che si occupa della spedizione.
 Il capogruppo viene proposto già dal sistema, resta modificabile.
 
-## Followers 
+## Amici
 
-vedi 3
+Grazie al plugin di elgg [Friend Request](https://elgg.org/plugins/384965) le amicizie di Elgg funzionano con il meccanismo delle amicizie di facebook. Non ci sono follwers come prevede di base Elgg, ma il rapporto è biunivoco se la tua amicizia viene accettata automaticamente chi ti accettà è tuo amico.
 
 ## Creazione Ordini
 
