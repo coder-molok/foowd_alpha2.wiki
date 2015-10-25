@@ -27,6 +27,8 @@ Per ogni offerta la Quantità minima e massima sarabbo quindi multipli del valor
 
 Per ora la creazione dell'ordine si limita alla comunicazione tramite mail dell'invio dell'ordine del produttore agli interessati.
 
+Quando un utente raggiunge la quota minima insieme ai propri amici puo richiedere la spedizione e diventa capo gruppo.
+Vedi [Amici](Amici)
 
 
 
@@ -58,6 +60,11 @@ Il capogruppo viene proposto già dal sistema, resta modificabile.
 ## Amici
 
 Grazie al plugin di elgg [Friend Request](https://elgg.org/plugins/384965) le amicizie di Elgg funzionano con il meccanismo delle amicizie di facebook. Non ci sono follwers come prevede di base Elgg, ma il rapporto è biunivoco se la tua amicizia viene accettata automaticamente chi ti accettà è tuo amico.
+
+
+I collegamenti di amicizia tra utenti Elgg vengono usati per creare gruppi tra utenti amici che hanno espresso la stessa preferenza.
+In pratica un offerta per cui le preferenze proprie insieme a quelle dei propri amici raggiungono la quantità minima, si puo inviare l'orgine.
+Vedi [Creazione Ordini](creazione-ordini)
 
 
 
