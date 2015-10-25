@@ -15,7 +15,7 @@ Una lista delle chiamate disponibili a tale servizio e' visualizzabile all'url
 ````
 (per ottenere una visualizzazione nitida utilizzo `postman` in visualizzazione `pretty`).
 
->> NB: la maggior parte dei metodi ritornano $.ajax(). Per non cadere in errore suggerisco l'uso di $.when().
+>NB: la maggior parte dei metodi ritornano $.ajax(). Per non cadere in errore suggerisco l'uso di $.when().
 
 
 
