@@ -28,8 +28,26 @@ Per ogni offerta la Quantità minima e massima sarabbo quindi multipli del valor
 Per ora la creazione dell'ordine si limita alla comunicazione tramite mail dell'invio dell'ordine del produttore agli interessati.
 
 Quando un utente raggiunge la quota minima insieme ai propri amici puo richiedere la spedizione e diventa capo gruppo.
-Vedi [Amici](#Amici)
+Vedi [Amici](#amici)
 
+La creazione dell'ordine prevede le seguenti fasi e azioni:
+
+1. Quando un utente preme la creazione dell'ordine e si prende carico della spedizione viene inviata un mail a tutti i gli utenti suoi amici che 
+hanno data una preferenza per quel prodotto. le preferenze degli utenti coinvolti per quel prodotto passano in stato `in invio`
+
+//TODO Inserire testo mail
+
+2. Dall'invio della mail c'è un periodo di (**DA STABILIRE** per ora 24 ore ) in cui viene permesso all'utente di modificare la preferenza espressa.
+Aumentandola e diminuendola 
+
+3. Allo scadere del periodo l'ordine viene confermato, vengono rimosse le preferenze inserite passano in stato `inviate`.
+Viene inviata una mail a tutti gli utenti che hanno ancora almeno una preferenza per quel prodotto, di conferma dell'onvio
+
+//TODO inserire testo mail
+
+Per ora:
+
+**ANCHE SE, A FRONTE DI RIMOZIONE PREFERENZE PRIMA DELLA SCADENZA, NON VIENE RAGGIUNTA LA QUOTA MINIMA, L'ORDINE PASSA SEMPRE IN FASE 3**
 
 
 
