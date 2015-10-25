@@ -23,6 +23,13 @@ Le preferenze sono espresse indicando da una a n quote. La *quota* e' la quantit
 
 Per ogni offerta la Quantità minima e massima sarabbo quindi multipli del valore inserito in quota.
 
+## Creazione Ordini
+
+Per ora la creazione dell'ordine si limita alla comunicazione tramite mail dell'invio dell'ordine del produttore agli interessati.
+
+
+
+
 
 ## Produttore 
 
@@ -52,9 +59,7 @@ Il capogruppo viene proposto già dal sistema, resta modificabile.
 
 Grazie al plugin di elgg [Friend Request](https://elgg.org/plugins/384965) le amicizie di Elgg funzionano con il meccanismo delle amicizie di facebook. Non ci sono follwers come prevede di base Elgg, ma il rapporto è biunivoco se la tua amicizia viene accettata automaticamente chi ti accettà è tuo amico.
 
-## Creazione Ordini
 
-vedi 2
 
 # Struttura Piattaforma
 
