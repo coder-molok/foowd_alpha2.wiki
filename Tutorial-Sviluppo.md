@@ -1,92 +1,25 @@
+# Tutorial Installazione 
 
-# Tutorial per Sviluppatori e Amministratori piattaforma
-
-# ELGG Amministrazione
-
-per quanto concerne la parte elgg vi sono varie sfumature da prendere in considerazione.
-
-## Pannello Admin
-
-ovvero la `Dashboard`. L'unico plugin che ha configurazioni impostabili dal pannello e' `foowd_utility`.
-
-Per raggiungere tali impostazioni andare su `Configure-Settings > Utility Foowd`.
-
-Nel pannello raggiunto e' possibile inserire:
-- URL API;
-- Elenco dei Tags;
-- Impostare il livello di Debug (per sviluppatori);
-- Impostre la visualizzazione del popup *"register_error()"* impostando la voce di Debug con la spunta;
-
-## Tags
-
-Nel caso vengano cancellati per sbaglio, e' stata impostata una directory di backup all'interno di `/mod_elgg/foowd_utility/views/default/plugins/foowd_utility/`, dove vengono salvate in formato json le sette piu' recenti versioni dei tags (per giorno).
-
-Qualora si voglia ripristinare una di queste, basta copiarla in `/mod_elgg/foowd_utility/views/default/plugins/foowd_utility/` e salvarla come `tags.json` in modo da sovrascrivere la precedente.
+I macro step per l'installazione sono 
 
 
+* installazione API_foowd
+* installazione elgg
+* installazione e attivazione pluings
 
-## Javascript
+# Prerquisiti
 
-qualora si volesse utilizzare l'implementazione `AMD` con `Requirejs` , ho messo a disposizione i seguenti files:
-
-- [utility.settings.amd.js](../mod_elgg/foowd_utility/js/utility.settings.amd.js) , che permette di utilizzare i settings impostati. 
-    
-    Definito in [start.php](../mod_elgg/foowd_utility/start.php) viene richiamato in require con stringra `utility-settings`
-
-- [foowd.pages.amd.js](../mod_elgg/foowd_utility/js/foowd.pages.amd.js) , che permette raccoglie l'elenco delle pagine impostate nei plugins.
-    
-    Definito in [start.php](../mod_elgg/foowd_utility/start.php) viene richiamato in require con stringra `utility-settings`
-
-
-
-## Php
-
-gli script php di carattere generale sono impostati nel plugin `foowd_utility`, in particolare sottolineo la presenza delle seguenti **classi**:
-
-- [Param.php](../mod_elgg/foowd_utility/classes/Uoowd/Param.php) , che racchiude tutti i parametri di carattere generale, condivisi anche con altri plugin della serie `foowd_*`
-
-
-
-
-
-## Visualizzazione Log
-
-Agli amministratori e' permesso visualizzare l'elenco di tutti i log, in ordine cronologico inverso, andando alla pagina
-
-- [http://www.foowd.eu/elgg/foowd_utility/log/](http://www.foowd.eu/elgg/foowd_utility/log/)
-
-
-## Salvataggio Immagini
-
-Attualmente le immagini relative all'offeta vengono salvate in una directory sorella di `/elgg/`, secondo lo schema
-
-````
-/offerImg/User-{guid}/{offer-id}/
-                                |-medium/img
-                                |-small/img
-                                |-immagine_originale
-                                |-crop.json (serve per tenere i parametri di ritaglio)
-````
-
-
-
-## Problemi nelle View e Javascript
-
-Generalmente quando non si riesce a visualizzare una view, specialmente se appena create, l'errore e' attribuibile alla cache di Elgg.
-Pertanto andare nella `Dashboard` e nel widget del `Control Panel` e cliccare 
-
-    Flush the caches
-
-
-
-# Installazione Ambiente per sviluppo api_offerte 
-
-## Prerequisiti
-
-* php 5.4
+* php 5.4       (modulo GD, libreria ext_curl)
 * git command line client  ([Windows Link](http://git-scm.com/download/win) )
 * apache server
 * mysql server
+* [node.js](https://nodejs.org/en/)
+* [bower](http://bower.io/)
+
+
+
+
+# API_foowd
 
 ## Clone del repository 
 
@@ -103,6 +36,9 @@ a questo punto avrai  nella cartella `foowd_alpha2` un clone del repository.
 Per il funzionameno di Slim è necessario attivare il module Rewrite. 
 
 Vedi [tutorial](http://www.webdevdoor.com/php/mod_rewrite-windows-apache-url-rewriting/)
+
+per il funzionamento di Elgg è necessario il modulo [php-gd](https://packages.debian.org/wheezy/php5-gd)
+per il funzionamento delle API_Foowd dai plugin Elgg sono necessari il plugin [php-curl ](http://stackoverflow.com/questions/20073676/how-do-i-install-php-curl-on-linux-debian)
 
 
 ## Installazione delle librerie php
@@ -141,23 +77,20 @@ Per prima cosa è necessario quando si lavora poter richiamare lo scrip `propel`
 
 Questa cartella dovrebbe esistere se finito correttamente passo precedente. 
 
+spostartsi su `./data/`
 
 Poi è necessario creare su Mysql un database  `foowd_api` dando tutti i permessi a `foowd` con psw `mangioBENE`
 
 	create database foowd_api
 	GRANT ALL ON foowd_api TO 'foowd'@'localhost' IDENTIFIED BY 'mangioBENE'
 
-E' poi necessario aggiungere un'opzione nella tabella offers, pertanto sempre da mysql digitare
-
-	 USE `foowd_api`; 
-	 ALTER TABLE `offer` CHANGE `modified` `modified` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP;
-
 A questo punto possiamo prima di tutto creare gli script `sql` lanciando da  `<workspace>/foowd_alpha2/api_offerte/data/`
 
 	propel sql:build
 
 questo dovrebbe creare una cartella `generated-sql\ ` con all interno gli script per generare il database.
-con 	
+con
+
 	propel sql:insert
 
 se tutto è ok dovrebbero generarsi le tabelle.
@@ -181,15 +114,18 @@ Il file `index.php` richiama per funzionare il codice cosi generato.
 
 
 
-## Testare funzionamento 
+## Registrazione autogenerate
 
-A questo punto dovrebbe essere sufficiente copiare la cartella `api_offerte` nell'apache `htdocs`
+Dopo aver generato le class con propel dovrebbe essere presente la cartella `<api-root>/data/genereted-classes`
 
-Per verificare il funzionamento di SLIM andare al link 
+A questo punto rilanciare 
 
-	http://localhost/api_offerte/public_html/
+		composer update
+		
+per registrare le nuove classi generate con propel con composer.
 
-Dovrebbe apparire una pagina di test con un pulsante per creare delle offerte random, e un link per vedere il json di tutte le offerte. 
+		
+
 
 ## Ricapitolando
 
@@ -199,8 +135,159 @@ Al momento per il modulo api_offerte ho scelto di usare
 * Propel come ORM
 * Composer per il build e il caricamento delle librerie
 
+per la connessione alle API da i plugin Elgg ricordarsi che è necessario installare 
+per il funzionamento delle API_Foowd dai plugin Elgg sono necessari il plugin [php-curl ](http://stackoverflow.com/questions/20073676/how-do-i-install-php-curl-on-linux-debian)
 
-## Elenco Comandi
+## Verifica funzionamento API.
+
+Puo essere utile testare le chiamate alle API senza passare da ELGG.
+A questo scopo esistono diversi client REST quello piu usato è postman. Plugin applicazione Chrome [Postman](https://chrome.google.com/webstore/detail/postman/fhbjgbiflinjbdggehcddcbncdddomop).
+
+A questo indirizzo puoi trovare i file json da importare e preconfigurano le chiamate in postman.
+
+https://github.com/coder-molok/foowd_alpha2/tree/dev/api_foowd/app/test/postman
+
+chiaramente bisognerà cambiare gli indirizzi e i parametri delle chiamate, ma la struttura degli url è corretta.
+
+
+
+# Installazione Elgg
+
+
+Elgg puo essere installato dove vuoi, ovviamente a partire dalla  htdocs.
+segui le istruzioni in [tutorial](http://learn.elgg.org/en/1.10/intro/install.html) 
+
+per ora la 1.10 poi vedremo.
+
+Le estensioni di elgg devono essere poi inserite in `<path installazione elgg>/mod` ad esempiop  `/var/www/htdocs/elgg/mod/` 
+ e poi attivati dal pannello amministatore elgg. Vedi tutorial elgg su [plugin](http://learn.elgg.org/en/latest/admin/plugins.html#installation)
+
+
+## Per mod_rewite
+
+Assicurarsi che apache2 abbia montato il modulo mod_revrite (Le istruzioni sono per debian)
+
+	a2enmod rewrite
+	
+permettere override. in debian `/etc/apache2/apache2.conf/`
+
+	<Directory /var/www/>
+		Options Indexes FollowSymLinks
+		#Cambiato per elgg da	AllowOverride None
+		AllowOverride All
+		Require all granted
+	</Directory>
+	
+verificare la presenza di .htacces in /var/www/html/elgg e che contenga la corretta linea `Rewrite /elgg/`
+
+restartare apache2
+
+# Plugins 
+
+
+I plugin sono quattro, in ordine di attivazione
+
+* foowd_utility (leggi *Prima Installazione* [Read.me](../mod_elgg/foowd_utility/Readme.md))
+* foowd_offerte
+* foowd_utenti
+* foowd_theme
+
+L'installazione consiste nel:
+
+1. scaricare il codice del plugin. 
+2. Generare il codice php con composer se necessario, 
+3. generare il codice js con bower se necessario
+4. copiare nella cartella `mod` di *Elgg* 
+
+
+Il primo plugin da attivare e' `foowd_utility`, mentre per gli altri non e' importante l'ordine.
+
+### ATTENZIONE!
+
+Elgg carica i plugin in ordine di visualizzazione della `Dashboard` del pannello d'amministrazione, da quello piu alto a quello piu basso.
+
+Poiche' i plugin `foowd_*` sovrascrivono le view e anche altre funzionalita' del `core` di elgg e' necessario **TENERLI TUTTI AL BOTTOM** della pagina dei plugin, seguendo l'ordine (dal piu basso):
+
+1. foowd_utility (deve essere l'ultimo plugin dell'elenco)
+2. foowd_theme
+3. foowd_utenti
+4. foowd_offerte
+
+### Step Aggiuntivo
+
+dopo aver attivato i plugin e' **IMPORTANTISSIMO** accedere alle opzioni di `foowd_utility`, pertanto dal pannello di controllo cercare e cliccare `Configure > Settings > Utility Foowd`.
+
+Si accedera' cosi' ad una pagina nella quale e' possibile impostare
+- url servizio API
+- elenco dei tags e sottoclassi relativamente alle offerte
+- parametri per il dialogo con le social api di `Facebook`, `Google+`, etc.
+
+Infine ricordarsi di salvare
+
+>NB:
+	e' strettamente necessario svolgere un salvataggio la prima volta, poiche' tale azione permette di generare automaticamente il file `utility.settings.amd.js`, necessario per accedere alle configurazioni anche mediante moduli requirejs.
+
+### Altri Plugin
+
+Vanno inoltre installati i plugin:
+
+ - [friend_request](https://elgg.org/plugins/384965)
+
+Dopo averli installati andare nella sezione `plugin` del *pannello d'amministrazione*, assicurarsi che gli appena citati plugin si trovino **SOPRA** i plugin `foowd_*` e attivarli.
+
+
+
+
+## Abilitazione di `CRON`
+
+per poter eseguire gli `hook cron` dei plugin e' necessario abilitare l'uso di un *job scheduler*: essendo il server di tipo `Unix` l'opzione piu' naturale risulta quella d'impiegare `Cron`.
+
+Se non presente, installare `cron` col comando
+````
+apt-get install cron  // eventualmente con permessi d'amministratore e anteponendo "sudo"
+````
+
+Seguendo la documentazione ufficiale a 
+	 [http://learn.elgg.org/en/latest/admin/cron.html](http://learn.elgg.org/en/latest/admin/cron.html)
+
+ho creato il file [crontab.config](../script/crontab.config): gli unici parametri da personalizzare sono:
+
+- `ELGG` : l'url completo al proprio sito
+- `WGET` : path per lo script `wget` ( generalmente installato di default )
+
+fatto questo, dobbiamo ora abilitare il cronjob:
+
+- comando `crontab -e` (ho scelto `vim` come editor di default, ma e' soggettivo)
+- in questo file, inserire il contenuto di [crontab.config](../script/crontab.config), avendo cura di aver personalizzato i dovuti parametri
+
+>NB: leggere tutti i commenti scritti nella seconda parte di `crontab.config`
+
+- comando `/etc/init.d/cron restart` per far partire il servizio
+
+In caso di errori, un comando utile per controllare l'output di `cron` e'
+
+````
+grep CRON /var/log/syslog
+````
+
+
+
+
+
+
+### Elenco plugin da Attivare
+
+.... lo scrivero' prossimamente ....
+
+
+
+# Troubleshoots
+
+e' possibile cercare la soluzione di alcuni problemi tipici alla pagina [troubleshoots](troubleshoots.md).
+
+
+
+# Elenco Comandi
 
 Qui di seguito elencare i comandi necessari per rendere operativi i commit, qualora ve ne sia bisogno.
 
@@ -236,124 +323,9 @@ Per rendere meno prolissi i messaggi del commit, consiglio di esplicitare i coma
 il numero **1** dentro la quadra indica che deve essere lanciato il comando 1 di questa lista, ovvero quello per l'aggiornamento dell'autoload di composer.
 
 
+## Chiamate a API.
 
-# Dettagli API
+per il funzionamento delle API_Foowd dai plugin Elgg sono necessari il plugin [php-curl ](http://stackoverflow.com/questions/20073676/how-do-i-install-php-curl-on-linux-debian)
 
-allo stato attuale il `<path>` principale per svolgere le richieste è `<percorso personale>/public_html/api/`.
-
-Poichè l'obbiettivo è principalmente quello di interagire con le entità Elgg che si creeranno durante la vita del sito, si è deciso di associare a ciascuna entità un'opportuna classe nel servizio API, all'interno della quale verranno svolte le operazioni API relative a quella specifica entità.
-
-Nelle routes, il primo elemento dopo il `<path>` rappresenta proprio l'entità, ovvero l'oggetto da invocare, pertanto scrivere:
-
-`<path>/offers`
-
-rispecchierà l'azione di chiamare un'opportuna classe, in base a quanto deciso nel file `offerte.php`: in questo caso la **classe ApiOffer** presente dentro la cartella actions.
-
-Le routes di Slim in questo caso lavorano solo sulle richieste GET e POST, in particolare:
-
-- le richieste GET preleveranno i dati solamente dall'URL
-- le richieste POST riceveranno i parametri internamente al body in formato json.
-
-In entrambi i casi deve essere presente almeno la chiave **type** che rappresenta il metodo della classe. Ad esempio 
-
-`<path>/offers?type=create&Id=12`
-
-genererà la creazione di un'istanza della **classe ApiOffer**, che si occuperà di chiamare il **metodo create**. 
-Tutti i parametri sono istanziati come membri della stdClass che ho sempre chiamato **$data**. Pertanto seguendo l'esempio 
-
-````
-echo $data->type; //produce "create"
-echo $data->Id; // produce "12"
-````
-
-per rendere più agile la collaborazione con propel, tutti i dati inerenti le tabelle hanno come nome il **nomePhp** impostato in propel,
-pertanto impostare 
-
-`<path>/offers?Publisher=12` ,fa capire subito che tale dato servirà per svolgere qualche operazione relativa al **campo publisher** della tabella offer (il phpName nello *schema.xml* e' proprio Publisher, seguendo la convenzione CamelCase).
-
-
-## Convenzioni sui Messaggi API
-
-per avere un modello piuttosto coerente e che trasporti informazioni efficienti, ho pensato che mediamente i messaggi di ritorno dovrebbero essere in formato json, e contenere le seguenti specifiche:
-
-### Errori
-la chiave sara' `errors`, e potra' a sua volta contenere le seguenti chiavi:
-
-- *status* , che indica il codice del tipo di richiesta svolta (post 201, get 200)
-
-- *msg*, lo specifico messaggio di ritorno
-
-- *field*, piu' esattamente il nome del campo della tabella.
-
-    questo errore sorge mentre si svolgono controlli sulla validita' del dato inserito, e il suo valore dovrebbe essere un messaggio d'avvertimento che potrebbe essere mostrato nel Form di elgg.
-
-     Es:
-
-    i tags dovrebbero essere singole parole, pertanto se nel form inserissi come tag "tanta roba", allora tenendo conto che nella tabella il campo e' "tag", si visualizzera' un errore simile al seguente
-    ````
-    {"errors":{"tag":"I tag possono solo essere singole parole separate da virgola"}}
-    ````
-
-### Risposta
-
-la chiave e' `response` e dovrebbe contenere solo **TRUE** o **FALSE**.
-
-### Body
-
-la chiave `body` contiene un oggetto json, che rappresenta i dati utili ritornati alla richiesta esterna (Plugin Elgg nel nostro caso).
-
-
-## Struttura Database
-
-[Struttura DB](OfferteDB.pdf)
-
-
-#  Plugin Foowd_Offerte
-
-tutte le richieste al servizio API vengono affidate alla classe `API`, in `classes/Foowd/`. Tale classe si basa sull'impiego di **Curl**, pertanto è necessario che il SERVER supporti tale modulo. Qualora cosi' non fosse, la classe e' stata progettata per essere facilmente riadattabile all'impiego di altri moduli (come ad esempio *HttpRequest*).
-
-L'implementazione di `API` e' basilare, e attualmente in essa e' presente il solo metodo **Request**, da invocare secondo il comando
-
-````
-$r = \Foowd\API::Request($url, $method, $data);
-
-// e utilizzare ad esempio
-
-id($r->response){ ... #code ... }
-
-````
-
-dove troviamo:
-
-- `$url` , parametro relativo al `<path>` e nel quale e' possibile aggiungere i parametri secondo la classica chiamata GET. In ogni caso, i parametri mediante URL verranno acquisiti dal server API solamente per le richieste di tipo GET.
-
-- `$method` , GET o POST.
-
-- `$data` , un array di dati da passare come corpo della richiesta. In ogni caso, i parametri passati in questo modo verranno acquisiti dal server API solamente per le richieste di tipo POST.
-
-- `$r->response` , TRUE o FALSE a seconda del buon fine della chiamata.
-
-Specifico che e' la classe stessa a svolgere le codifiche e decodifiche del formato json.
-
-La classe ritorna tutti i dati forniti dal servizio API.
-
-
-# Considerazioni
-
-
-## Classe Action
-
-dato che a mio avviso l'implementazione degli actions form in ELGG risulta relativamente dispersiva, ho creato la classe virtuale `Action` presente in `classes/Foowd`:
-
->questa classe ha lo scopo di raccogliere una serie di strumenti che verranno riutilizzati piu o meno in ogni form.
-
-Inoltre le estensioni della classe conterranno una serie di parametri atti a svolgere validazioni e altre operazioni utili, associando tali parametri all'entita' specifica: vedi `FormAdd` che in maniera tortuosa fissa, relativamente all'entita' **offer**, tutti i dati necessari alla validazione del form, ritorno di errori e interazione al servizio API.
-
-
-## NOTA PERSONALE
-
-per rendere piu' sinergica e coerente la validazione dei dati sia lato plugin che lato API, potrebbe essere utile creare una classe statica contenente tutti i metodi di validazione che vorremo utilizzare.
-
-Ad esempio i metodi `isCash(...)` e `isTag(...)`: definire tutte le validazioni in una sola classe da tenere sia nel server API che all'interno del plugin Elgg creerebbe un flusso di validazioni coerente.
 
 
