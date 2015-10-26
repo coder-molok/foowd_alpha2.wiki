@@ -36,7 +36,8 @@ esempio:
 require(['foowdServices', 'jquery'], function(serv, $){
 	var obj = { offerId: 54, size: 'small' };
 	$.when(serv.getPictureUrl(obj)).then(function(data){
-		$('body').append('<img src="'+data+'"/>')
+                var url = data.result.picture;
+		$('body').append('<img src="'+url+'"/>')
 	})
 </script>
 ````
@@ -63,7 +64,7 @@ ritorna un url da inserire come parametro `src` nel tag `<img src="...">`, perta
 |Risposta: | Proprieta' extra |
 |----------|-----------------|
 |result (obj) | oltre alle proprieta' specificate a inizio sezione : |
-|       | `url (num)` : id elgg dell'utente |
+|       | `picture (str)` : url dell'immagine |
 
 esempio:
 ````
@@ -71,7 +72,8 @@ esempio:
 require(['foowdServices', 'jquery'], function(serv, $){
 	var obj = { offerId: 54, size: 'small' };
 	$.when(serv.getPictureUrl(obj)).then(function(data){
-		$('body').append('<img src="'+data+'"/>')
+                var url = data.result.picture;
+		$('body').append('<img src="'+url+'"/>')
 	})
 </script>
 ````
@@ -81,7 +83,7 @@ require(['foowdServices', 'jquery'], function(serv, $){
 ````
 getPicture(object context) - GET
 ````
-come `getPictureUrl` , ma nel caso in cui l'immagine esiste, ritorna l'immagine come stringa, non il suo url.
+come `getPictureUrl` , ma nel caso in cui l'immagine esiste, `result.picture` e' l'immagine come stringa, non il suo url.
 
 
 ***
