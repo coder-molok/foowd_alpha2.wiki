@@ -30,24 +30,28 @@ Per ora la creazione dell'ordine si limita alla comunicazione tramite mail dell'
 Quando un utente raggiunge la quota minima insieme ai propri amici puo richiedere la spedizione e diventa capo gruppo.
 Vedi [Amici](#amici)
 
-La creazione dell'ordine prevede le seguenti fasi e azioni:
+Condizioni Preliminari:
 
-1. Quando un utente preme la creazione dell'ordine e si prende carico della spedizione viene inviata un mail a tutti i gli utenti suoi amici che 
-hanno data una preferenza per quel prodotto. le preferenze degli utenti coinvolti per quel prodotto passano in stato `in invio`
+1. Minimo raggiunto
+Il bottone di chiusura ordine compare in corrispondenza del prodotto per il quale si raggiunge il minimo richiesto per un ordine, il conto va fatto sommando le preferenze dello stesso prodotto espresse da tutti i propri amici diretti.
+2. Indirizzo di spedizione presente
+Il bottone NON appare se l'utente non ha specificato l'indirizzo di domicilio (TODO: mostrare un "!" al posto del "+" corredato da un messaggio al click/al passaggio del mouse che dichiari questa mancanza)
+3. Conferma della presa di responsabilità
+Alla pressione del bottone, mostrare una richiesta di conferma che avvisa che, procedendo con "ok", si accetta di ricevere a casa il pacco e occuparsi di pagarlo (raccogliendo eventualmente i soldi dagli altri partecipanti, se ci sono)
 
-//TODO Inserire testo mail
 
-2. Dall'invio della mail c'è un periodo di (**DA STABILIRE** per ora 24 ore ) in cui viene permesso all'utente di modificare la preferenza espressa.
-Aumentandola e diminuendola 
+Alla pressione del bottone vengono eseguiti i punti 1, 2 e pianificati i successivi a 24 ore.
 
-3. Allo scadere del periodo l'ordine viene confermato, vengono rimosse le preferenze inserite passano in stato `inviate`.
-Viene inviata una mail a tutti gli utenti che hanno ancora almeno una preferenza per quel prodotto, di conferma dell'onvio
+1. mail al capogruppo: 
+> "Gentile Utente, grazie della disponibilità a ricevere. Gli altri membri del gruppo stanno confermando i propri acquisti: entro 24 ore riceverai conferma e dettagli dell'ordine inviato al produttore". In calce alla mail occorre inserire tutti i disclaimer che specificano chi sono i soggetti coinvolti nell'ordine, che l'ordine dipende in toto dalla accettazione del produttore che dovrà confermare la richiesta e ci sollevano da problemi riguardanti il pagamento, il prodotto, il trasporto, ecc.
+ le preferenze degli utenti coinvolti per quel prodotto passano in stato `pending`, gli utenti che hanno espresso precedentemente la preferenza possono collegarsi per aggiungere o rimuovere una preferenza.
 
-//TODO inserire testo mail
 
-Per ora:
+2. mail ad altri membri del gruppo:
+> "Gentile utente, sei parte di un gruppo con invio merce a breve! Stai ordinando: [elenco prodotti e quantità]. Collegati se intendi modificare le quantità dell'ordinazione."
+> In calce alla mail occorre inserire tutti i disclaimer che specificano che l0ordine partirà comunque in 24 ore, che le preferenze espresse al momento dell'ordine (allo scadere delle 24 ore) sono vincolanti, che riducendo in qualunque misura il numero di pezzi ordinati l'ordine intero potrebbe saltare per via degli accordi col produttore, chi sono i soggetti coinvolti nell'ordine e ci sollevano da problemi riguardanti il pagamento, il prodotto, il trasporto, ecc.
 
-**ANCHE SE, A FRONTE DI RIMOZIONE PREFERENZE PRIMA DELLA SCADENZA, NON VIENE RAGGIUNTA LA QUOTA MINIMA, L'ORDINE PASSA SEMPRE IN FASE 3**
+3. Allo scadere del periodo l'ordine viene confermato, vengono rimosse le preferenze inserite passano in stato `solved`. Parte una mail a TUTTI (ogni membro del gruppo e il produttore) con oggetto "Riepilogo Ordine", con dettaglio del prodotto e l'elenco di tutti i partecipanti con numero quote ordinate, i parziali di spesa, il totale, e coi riferimenti del membro che pagherà/riceverà il pacco e del fornitore (con le info per il pagamento).
 
 
 
@@ -90,11 +94,13 @@ Vedi [Creazione Ordini](#creazione-ordini)
 
 
 Di seguito la descrizione tecnica della struttura della piattaforma, le informazioni contenute in questa pagina non sono per dare un idea
-generale di come è implmentata la piattafroma per dettagli tecnivi vedi [Tutorial Sviluppo](https://github.com/coder-molok/foowd_alpha2/wiki/Tutorial-Sviluppo)
+generale di come è implmentata la piattafroma.
 La piattaforma è coposta da due moduli principali:
 
 1. Il primo che implementa le funzionalità di base di creazione e gestione dell¿offerta
 2. Il secondo basato su piattaforma open source ELGG che ha lo scopo di fornire il supporto per utenti  e gruppi. 
+
+
 
 
 
@@ -106,10 +112,14 @@ Le API sono implementate  al di fuori del software ELG per renderle il più poss
 In particolare si basano su un database a esterno a quello di ELGG e forniriscono
 delle funzionalità per gestire eseguire operazioni sulle offerte.
 
+### Struttura Database
+
+[Struttura Database](OfferteDB.pdf)
+
+
 ### Funzionalità per gestione delle offerte
 
-Di seguito le funzionalità base per la gestione delle offerete e 
-
+Di seguito le funzionalità base per la gestione delle offerete 
 
 ### Gestione utente
 
