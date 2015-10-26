@@ -44,12 +44,14 @@ Alla pressione del bottone vengono eseguiti i punti 1, 2 e pianificati i success
 
 1. mail al capogruppo: 
 > "Gentile Utente, grazie della disponibilità a ricevere. GNelle prossime 24 ore i membridel gruppo potranno ancora aggiustare le proprie preferenze. Alla fine riceverai conferma e dettagli dell'ordine inviato al produttore.". 
+
 In calce alla mail occorre inserire tutti i disclaimer che specificano chi sono i soggetti coinvolti nell'ordine, che l'ordine dipende in toto dalla accettazione del produttore che dovrà confermare la richiesta e ci sollevano da problemi riguardanti il pagamento, il prodotto, il trasporto, ecc.
  le preferenze degli utenti coinvolti per quel prodotto passano in stato `pending`, gli utenti che hanno espresso precedentemente la preferenza possono collegarsi per aggiungere o rimuovere una preferenza.
 
 
 2. mail ad altri membri del gruppo:
 > "Gentile utente, sei parte di un gruppo con invio merce a breve! Stai ordinando: [elenco prodotti e quantità]. Collegati se intendi modificare le quantità dell'ordinazione."
+
 In calce alla mail occorre inserire tutti i disclaimer che specificano che l0ordine partirà comunque in 24 ore, che le preferenze espresse al momento dell'ordine (allo scadere delle 24 ore) sono vincolanti, che riducendo in qualunque misura il numero di pezzi ordinati l'ordine intero potrebbe saltare per via degli accordi col produttore, chi sono i soggetti coinvolti nell'ordine e ci sollevano da problemi riguardanti il pagamento, il prodotto, il trasporto, ecc.
 
 3. Allo scadere del periodo l'ordine viene confermato, vengono rimosse le preferenze inserite passano in stato `solved`. Parte una mail a TUTTI (ogni membro del gruppo e il produttore) con oggetto "Riepilogo Ordine", con dettaglio del prodotto e l'elenco di tutti i partecipanti con numero quote ordinate, i parziali di spesa, il totale, e coi riferimenti del membro che pagherà/riceverà il pacco e del fornitore (con le info per il pagamento).
