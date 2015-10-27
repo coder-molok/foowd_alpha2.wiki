@@ -55,3 +55,20 @@ propel model:build
 da app/
 composer dump-autoload
 ````
+
+***
+#### Unable to execute INSERT statement [INSERT INTO order (id) VALUES (:p0)]
+
+Errore dovuto a problemi nella sql. Controllare che i parametri inseriti siano corretti. In caso questo non bastasse controllare la "sql" facendo attenzione ai caratteri come gli apici inversi **`** , infatti potrebbero esserci problemi di incompatibilita' con delle chiavi native di mysq. 
+
+Ad esempio nominando una tabella `order` propel esegue una query del tipo
+````
+'INSERT INTO order (%s) VALUES (%s)'
+````
+mentre la query corretta per non creare conflitto con la chiave nativa `order` dovrebbe essere
+````
+'INSERT INTO `order` (%s) VALUES (%s)'
+````
+
+quei semplici apici inversi fanno un'infinita differenza!
+
