@@ -112,6 +112,10 @@ che crea la cartella `generated-config`
 
 Il file `index.php` richiama per funzionare il codice cosi generato.
 
+>NB:
+>evitare di dare alle tabelle nomi che siano anche parole chiave di mysql. 
+>Per dettagli vedere [Troubleshoots/_edit#unable-to-execute-insert-statement-insert-into-order-id-values-p0](../Troubleshoots/#unable-to-execute-insert-statement-insert-into-order-id-values-p0)
+
 
 
 ## Registrazione autogenerate
@@ -326,6 +330,5 @@ il numero **1** dentro la quadra indica che deve essere lanciato il comando 1 di
 ## Chiamate a API.
 
 per il funzionamento delle API_Foowd dai plugin Elgg sono necessari il plugin [php-curl ](http://stackoverflow.com/questions/20073676/how-do-i-install-php-curl-on-linux-debian)
-
 
 
