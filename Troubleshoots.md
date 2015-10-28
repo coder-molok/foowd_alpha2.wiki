@@ -93,3 +93,25 @@ alert(obj.key)
 // oppure
 alert(obj['key'])
 ````
+
+***
+
+#### Error: Script error for: masonry , http://requirejs.org/docs/errors.html#scripterror
+
+(stesso discorso per moduli `handlebars`, etc.)
+
+tipicamente quando compare "requirejs" il problema e' dovuto a:
+
+* errata sintassi dei moduli require
+* completa assenza dello script 
+* errore di path: require non trova lo script
+
+Ad esempio quando si usa `rsync` nello svolgere l'update dal repository git, le cartelle `vendor`, `node_modules` , `bower_components` etc. vengono cancellate.
+
+Nel caso lo script di sincronizzazione [foowdSync.sh](../../script/foowdSync.sh) fallisca si puo' incorrere in questo problema. 
+
+Un tentativo puo' essere quello di eseguire da ciascuna cartella gli specifici comandi per i rispettivi `dependencies manager`. Esempio: da `foowd_theme` lanciare
+````
+bower install --allow-root
+````
+nel caso manchi `masonry`.
