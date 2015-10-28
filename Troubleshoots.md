@@ -72,3 +72,24 @@ mentre la query corretta per non creare conflitto con la chiave nativa `order` d
 
 quei semplici apici inversi fanno un'infinita differenza!
 
+
+
+JAVASCRIPT
+----------
+
+#### SyntaxError: expected expression, got '>'
+
+errore che in genere si presenta a causa di codice javascript malformato. In tal caso controllare i moduli che vengono caricati nella pagina. Un esempio potrebbe essere il seguente:
+
+````
+var obj = {"key":"Val"}
+alert(obj->key);
+````
+
+l'errore e' dovuto alla sintassi: il `->` si usa in php! la scrittura corretta sarebbe
+
+````
+alert(obj.key) 
+// oppure
+alert(obj['key'])
+````
