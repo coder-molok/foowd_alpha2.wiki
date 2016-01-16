@@ -115,3 +115,20 @@ Un tentativo puo' essere quello di eseguire da ciascuna cartella gli specifici c
 bower install --allow-root
 ````
 nel caso manchi `masonry`.
+
+
+
+ELGG
+-----
+
+***
+
+#### Entity row missing guid or type
+
+Capita quando un'entita' viene salvata in modo errato. In tal caso svolgere i seguenti passi:
+
+1. andare sul file `/engine/classes/Elgg/Database/EntityTable.php (riga 550 circa)` e qui stampare la guid, sincerandosi del problema
+2. successivamente andare sul database di elgg, alla tabella **elgg_entities** e modificare direttamente il campo per renderlo nuovamente compatibile
+3. per sicurezza, su elgg controllare l'oggetto relativo a quella guid per capire se e' il caso di tenerlo o se va eliminato. Qualora fossi sicuro di doverlo eliminare, posso anche svolgere un'eliminazione diretta su database al punto (2)
+
+
