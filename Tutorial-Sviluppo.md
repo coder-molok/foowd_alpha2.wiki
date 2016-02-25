@@ -58,6 +58,17 @@ Entrare nella cartella `<workspace>/foowd_alpha2/api_offerte/app/` e lancuiare s
 
 Dovrebbe partire un programma di installazione che crea nella cartella una cartella `vendor/` con tutte le dipendenze.
 
+## Configurazione Slim Framework
+
+Al fine di gestire in maniera sicura le API, si e' deciso di svolgere un controllo sull'origine della richiesta HTTP, pertanto una volta installato slim framework aprire il file `api_foowd/public_html/.htaccess` e assicurarsi che siano presenti i comandi
+
+    Order Deny,Allow
+    Deny from all
+    Allow from <inserire IP host a cui garantire l'accesso> 
+
+dove l'host sara' quello ospitante elgg.
+    
+
 ## Installazione e Configurazione Propel
 
 Per gestire le operazioni di scrittura e lettura dal database in PHP ho deciso di utilizzare l'ORM `Propel`.
