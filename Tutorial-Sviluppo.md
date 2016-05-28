@@ -9,10 +9,10 @@ I macro step per l'installazione sono
 
 # Prerquisiti
 
-* php 5.4       (modulo GD, libreria ext_curl)
+* php 5.6       (modulo GD, libreria ext_curl)
 * git command line client  ([Windows Link](http://git-scm.com/download/win) )
 * apache server
-* mysql server
+* mysql server 5.5
 * [node.js](https://nodejs.org/en/)
 * [bower](http://bower.io/)
 
