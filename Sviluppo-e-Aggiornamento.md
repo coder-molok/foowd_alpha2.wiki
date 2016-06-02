@@ -87,3 +87,12 @@ questo particolare esempio dovrebbe essere lanciato da dentro la directory del r
 In aggiunta potrebbe essere necessario impostare i permessi dei files: anche in questo caso uno script di riferimento e'
 
 [set_www_perm.sh](../blob/master/script/set_www_perm.sh)
+
+>NB:
+>
+>il file foowdSynch.sh chiama indirettamente gli script di stylus, handlebar e coffee-script: se l'utente non ha gli adeguati permessi, questi potrebbero fallire nel tentativo di generazione e salvataggio degli otuput.
+>
+>Per ovviare a questo vi sono due strade
+>
+>1. aggiungere "sudo" all'interno di ciascun "foowdTask.sh", e dare i permessi di sudo via `sudoers` ai binari di compilazione
+>2. eseguire direttamente gli script con `sudo`, ad esempio `sudo foowdSync.sh`, impostando opportunamente i permessi di questi via `visudo` (ad esempio aggiungendo la riga `user host=(root) NOPASSWD:<abs path of foowdSync.sh>`)
