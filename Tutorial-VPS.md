@@ -202,9 +202,9 @@ aggiungere gruppi di utenti, comandi e abilitarne l'uso con `sudo` SENZA passwor
 
 ````
 # gruppo utenti autorizzati (eventualmente si potrebbe semplicemente usare il gruppo http-web)
-User_Alias      FOOWDDEVELOPERS = enomis
+User_Alias      FOOWDDEVELOPERS = <lista utenti/sviluppatori>
 # elenco dei comandi da runnare per la sincronizzazione
-Cmnd_Alias      FOOWDCMD = /usr/bin/unzip
+Cmnd_Alias      FOOWDCMD = /usr/bin/unzip, /usr/bin/rsync, /bin/chmod, /usr/bin/npm, /usr/bin/coffee, /usr/bin/stylus, /usr/bin/bower, /usr/bin/composer
 
 FOOWDDEVELOPERS ALL=(ALL:ALL) NOPASSWD: FOOWDCMD
 ````
