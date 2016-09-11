@@ -7,6 +7,11 @@ I macro step per l'installazione sono
 * installazione elgg
 * installazione e attivazione pluings
 
+## TODO/NOTE
+* creare script provisioning
+* installare `imagick` php
+* aggiungere caricamento anagrafica
+
 # Prerquisiti
 
 * php 5.6       (modulo GD, libreria ext_curl)
