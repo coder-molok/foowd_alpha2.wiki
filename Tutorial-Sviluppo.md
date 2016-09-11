@@ -100,7 +100,7 @@ A questo punto possiamo prima di tutto creare gli script `sql` lanciando da  `<w
 	propel sql:build
 
 questo dovrebbe creare una cartella `generated-sql\ ` con all interno gli script per generare il database.
->tip: se trovi un errore di apertura dello stream "/data/generated-conf/config.php" allora crealo manualmente con un touch
+>tip: se trovi un errore di apertura dello stream "/data/generated-conf/config.php" allora crealo manualmente.
 
 con
 
