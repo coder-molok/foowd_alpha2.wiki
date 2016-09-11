@@ -316,44 +316,9 @@ e' possibile cercare la soluzione di alcuni problemi tipici alla pagina [trouble
 
 
 
-# Elenco Comandi
-
-Qui di seguito elencare i comandi necessari per rendere operativi i commit, qualora ve ne sia bisogno.
-
-1. Aggiornare Autoload di composer,
-
-	dalla directory `foowd_alpha2/api_foowd/app` lanciare il comando
-
-	````
-	composer update
-	````
-
-2. Aggiornare Classi Propel,
-	
-	dalla directory `foowd_alpha2/api_foowd/app/data` lanciare il comando
-	
-	````
-	propel model:build (se propel e' un comando riconosciuto)
-	../vendor/bin/propel model:build (se propel non e' stato inserito nel path di sistema)
-	````
-	successivamente utilizzare il comando del punto **1** per aggiornare l'autoload delle classi tramite composer.
-
-3. Refresh della cache di elgg,
-
-	andare al link `<sito elgg>/upgrade`.
-
-	Questo comando puo' tornare utile anche in fase di sviluppo qualora stranamente non appaiano delle view appena create.
-	
-
-Per rendere meno prolissi i messaggi del commit, consiglio di esplicitare i comandi da lanciare inserendoli dentro una parentesi quadra, ad esempio
-
-*"[1] Aggiunta Classe per la gestione del gruppo"*
-
-il numero **1** dentro la quadra indica che deve essere lanciato il comando 1 di questa lista, ovvero quello per l'aggiornamento dell'autoload di composer.
-
 
 ## Chiamate a API.
 
-per il funzionamento delle API_Foowd dai plugin Elgg sono necessari il plugin [php-curl ](http://stackoverflow.com/questions/20073676/how-do-i-install-php-curl-on-linux-debian)
+per il funzionamento delle API_Foowd dai plugin Elgg sono necessari il plugin [php-curl](http://stackoverflow.com/questions/20073676/how-do-i-install-php-curl-on-linux-debian)
 
 
