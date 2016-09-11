@@ -204,9 +204,20 @@ restartare apache2
 Prima di incominciare sottolineo l'importanza di riprodurre i passaggi esattamente nell'ordine in cui vengono esposti:
 purtroppo `Elgg` in alcuni casi assume la brutta abitudine di bloccare tutto il sito se avviene un errore durante l'installazione del plugin.
 
-Altro passo importante e' quello dei permessi: apache deve poter generare files e leggerli, pertanto ricorda di impostare i dovuti permessi a TUTTI i plugin che scarichi, inclusi quelli `foowd_*`.
+Oltre a scaricare i plugin e salvarli nella directory `mod` e' bene leggere la loro documentazione per generare opportunamente le dipendenze ( ad esempio `composer` per le dipendenze Php).
 
-#### foowd_utility
+Altro passo importante e' quello dei permessi: apache deve poter generare files e leggerli, pertanto ricorda di impostare i dovuti permessi/proprietari a TUTTI i plugin che scarichi, inclusi quelli `foowd_*`.
+
+L'installazione consiste nel:
+
+1. scaricare il codice del plugin. 
+2. Generare il codice php con composer se necessario, 
+3. generare il codice js con bower se necessario
+4. copiare nella cartella `mod` di *Elgg* 
+
+### foowd_utility
+
+Vedi il suo [Read.me](../mod_elgg/foowd_utility/Readme.md).
 
 * attivare `Web Services` , un plugin di default per poter facilmente implementare delle API
 * scaricare, installare e attivare il plugin [Friend Request](https://elgg.org/plugins/384965/releases/3.3) (usare `wget` o scaricarlo in locale e poi `scp` sul server)
@@ -218,30 +229,25 @@ Si accedera' cosi' ad una pagina nella quale e' possibile impostare
 - url servizio API
 - elenco dei tags e sottoclassi relativamente alle offerte
 - parametri per il dialogo con le social api di `Facebook`, `Google+`, etc.
+- parametri PHPMailer
 
 Infine ricordarsi di salvare
 
 >NB:
 	e' strettamente necessario svolgere un salvataggio la prima volta, poiche' tale azione permette di generare automaticamente il file `utility.settings.amd.js`, necessario per accedere alle configurazioni anche mediante moduli requirejs.
 
+### foowd_utenti
 
+* attivare `foowd_utenti`
 
-I plugin sono quattro, in ordine di attivazione
+### foowd_offerte
 
-* foowd_utility (leggi *Prima Installazione* [Read.me](../mod_elgg/foowd_utility/Readme.md))
-* foowd_offerte
-* foowd_utenti
-* foowd_theme
+* attivare `foowd_offerte`
 
-L'installazione consiste nel:
+### foowd_theme
 
-1. scaricare il codice del plugin. 
-2. Generare il codice php con composer se necessario, 
-3. generare il codice js con bower se necessario
-4. copiare nella cartella `mod` di *Elgg* 
+* attivare `foowd_theme`
 
-
-Il primo plugin da attivare e' `foowd_utility`, mentre per gli altri non e' importante l'ordine.
 
 ### ATTENZIONE!
 
@@ -253,8 +259,6 @@ Poiche' i plugin `foowd_*` sovrascrivono le view e anche altre funzionalita' del
 2. foowd_theme
 3. foowd_utenti
 4. foowd_offerte
-
-
 
 
 
