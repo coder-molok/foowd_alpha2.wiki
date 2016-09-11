@@ -93,7 +93,7 @@ spostartsi su `./data/`
 Poi è necessario creare su Mysql un database  `foowd_api` dando tutti i permessi a `foowd` con psw `mangioBENE`
 
 	create database foowd_api
-	GRANT ALL ON foowd_api TO 'foowd'@'localhost' IDENTIFIED BY 'mangioBENE'
+	GRANT ALL PRIVILEGES ON `foowd_api`.* TO 'foowd'@'localhost' IDENTIFIED BY 'mangioBENE'
 
 A questo punto possiamo prima di tutto creare gli script `sql` lanciando da  `<workspace>/foowd_alpha2/api_offerte/data/`
 
