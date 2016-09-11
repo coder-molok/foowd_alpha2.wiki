@@ -201,6 +201,17 @@ restartare apache2
 
 # Plugins 
 
+Prima di incominciare sottolineo l'importanza di riprodurre i passaggi esattamente nell'ordine in cui vengono esposti:
+purtroppo `Elgg` in alcuni casi assume la brutta abitudine di bloccare tutto il sito se avviene un errore durante l'installazione del plugin.
+
+Altro passo importante e' quello dei permessi: apache deve poter generare files e leggerli, pertanto ricorda di impostare i dovuti permessi a TUTTI i plugin che scarichi, inclusi quelli `foowd_*`.
+
+Step:
+
+* attivare `Web Services` , un plugin di default per poter facilmente implementare delle API
+* scaricare, installare e attivare il plugin [Friend Request](https://elgg.org/plugins/384965/releases/3.3) (usare `wget` o scaricarlo in locale e poi `scp` sul server)
+* attivare `Foow Utility`
+
 
 I plugin sono quattro, in ordine di attivazione
 
