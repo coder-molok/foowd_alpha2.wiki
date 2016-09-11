@@ -206,11 +206,24 @@ purtroppo `Elgg` in alcuni casi assume la brutta abitudine di bloccare tutto il 
 
 Altro passo importante e' quello dei permessi: apache deve poter generare files e leggerli, pertanto ricorda di impostare i dovuti permessi a TUTTI i plugin che scarichi, inclusi quelli `foowd_*`.
 
-Step:
+#### foowd_utility
 
 * attivare `Web Services` , un plugin di default per poter facilmente implementare delle API
 * scaricare, installare e attivare il plugin [Friend Request](https://elgg.org/plugins/384965/releases/3.3) (usare `wget` o scaricarlo in locale e poi `scp` sul server)
 * attivare `Foow Utility`
+
+Dopo aver attivato i plugin e' **IMPORTANTISSIMO** accedere alle opzioni di `foowd_utility`, pertanto dal pannello di controllo cercare e cliccare `Configure > Settings > Utility Foowd`.
+
+Si accedera' cosi' ad una pagina nella quale e' possibile impostare
+- url servizio API
+- elenco dei tags e sottoclassi relativamente alle offerte
+- parametri per il dialogo con le social api di `Facebook`, `Google+`, etc.
+
+Infine ricordarsi di salvare
+
+>NB:
+	e' strettamente necessario svolgere un salvataggio la prima volta, poiche' tale azione permette di generare automaticamente il file `utility.settings.amd.js`, necessario per accedere alle configurazioni anche mediante moduli requirejs.
+
 
 
 I plugin sono quattro, in ordine di attivazione
@@ -241,27 +254,6 @@ Poiche' i plugin `foowd_*` sovrascrivono le view e anche altre funzionalita' del
 3. foowd_utenti
 4. foowd_offerte
 
-### Step Aggiuntivo
-
-dopo aver attivato i plugin e' **IMPORTANTISSIMO** accedere alle opzioni di `foowd_utility`, pertanto dal pannello di controllo cercare e cliccare `Configure > Settings > Utility Foowd`.
-
-Si accedera' cosi' ad una pagina nella quale e' possibile impostare
-- url servizio API
-- elenco dei tags e sottoclassi relativamente alle offerte
-- parametri per il dialogo con le social api di `Facebook`, `Google+`, etc.
-
-Infine ricordarsi di salvare
-
->NB:
-	e' strettamente necessario svolgere un salvataggio la prima volta, poiche' tale azione permette di generare automaticamente il file `utility.settings.amd.js`, necessario per accedere alle configurazioni anche mediante moduli requirejs.
-
-### Altri Plugin
-
-Vanno inoltre installati i plugin:
-
- - [friend_request](https://elgg.org/plugins/384965)
-
-Dopo averli installati andare nella sezione `plugin` del *pannello d'amministrazione*, assicurarsi che gli appena citati plugin si trovino **SOPRA** i plugin `foowd_*` e attivarli.
 
 
 
