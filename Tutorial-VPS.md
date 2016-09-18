@@ -21,6 +21,7 @@ VPS
 La VPS deve essere di tipo linux, e partiro' da due presupposti:
 
 - che sia possibile accedere via ssh come utente root (o altro utente che goda di privilegi d'Amministratore)
+- che siano installati i seguenti pacchetti: sudo vim screen traceroute git curl unzip rsync 
 - che sia gia' stato installato uno stack `LAMP` (a volte e' gia' presente di default)
 
 Se hai soddisfatto i requisiti sopra elencati allora possiamo partire!
