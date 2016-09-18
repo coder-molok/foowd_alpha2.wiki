@@ -22,7 +22,8 @@ La VPS deve essere di tipo linux, e partiro' da due presupposti:
 
 - che sia possibile accedere via ssh come utente root (o altro utente che goda di privilegi d'Amministratore)
 - che siano installati i seguenti pacchetti: sudo vim screen traceroute git curl unzip rsync 
-- che sia gia' stato installato uno stack `LAMP` (a volte e' gia' presente di default)
+- che sia gia' stato installato uno stack `LAMP` (a volte e' gia' presente di default, altrimenti installare:
+apache2 php5 php5-cli php5-dev php5-mysql php-pear php5-mcrypt php5-gd php5-curl php5-xdebug php5-memcache php5-memcached php5-readline mysql-server)
 
 Se hai soddisfatto i requisiti sopra elencati allora possiamo partire!
 
