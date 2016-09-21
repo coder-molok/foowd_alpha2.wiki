@@ -222,7 +222,7 @@ L'installazione consiste nel:
 
 ### foowd_utility
 
-Vedi il suo [Read.me](../mod_elgg/foowd_utility/Readme.md).
+Vedi il suo [Read.me](https://github.com/coder-molok/foowd_alpha2/blob/master/mod_elgg/foowd_utility/Readme.md).
 
 * attivare `Web Services` , un plugin di default per poter facilmente implementare delle API
 * scaricare, installare e attivare il plugin [Friend Request](https://elgg.org/plugins/384965/releases/3.3) (usare `wget` o scaricarlo in locale e poi `scp` sul server)
