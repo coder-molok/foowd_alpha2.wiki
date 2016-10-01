@@ -162,8 +162,10 @@ Al momento per il modulo api_offerte ho scelto di usare
 * Propel come ORM
 * Composer per il build e il caricamento delle librerie
 
-per la connessione alle API da i plugin Elgg ricordarsi che è necessario installare 
-per il funzionamento delle API_Foowd dai plugin Elgg sono necessari il plugin [php-curl ](http://stackoverflow.com/questions/20073676/how-do-i-install-php-curl-on-linux-debian)
+per il funzionamento delle API_Foowd dai plugin Elgg è necessario avere il plugin [php-curl ](http://stackoverflow.com/questions/20073676/how-do-i-install-php-curl-on-linux-debian) attivo.
+
+Quando tutto è pronto, lanciare lo script di pubblicazione:
+`./script/foowdSynch.sh -f`
 
 ## Verifica funzionamento API.
 
