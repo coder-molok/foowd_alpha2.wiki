@@ -19,8 +19,11 @@ I macro step per l'installazione sono
 * apache server
 * mysql server 5.5
 * [node.js](https://nodejs.org/en/)
+  * verificare che node sia disponibile a livello di sistema (si può usare _ln -s /usr/bin/nodejs /usr/bin/node_ )
 * [bower](http://bower.io/)
-
+* stylus nib jeet rupture coffee-script
+  * tutto installabile da node package manager: npm install -g stylus nib jeet rupture coffee-script bower
+* grunt (solo per il modulo foowd_theme)
 
 
 
@@ -34,6 +37,8 @@ Dalla tua  cartella di lavoro (una qualsiasi di vostra scelta d'ora in poi chiam
 
 
 a questo punto avrai  nella cartella `foowd_alpha2` un clone del repository.
+
+**IL BRANCH** è importante, assicurarsi di essere sul branch '**dev**' dove ci sono sicuramente gli ultimi aggiornamenti.
 
 
 ## Configurazione Apache
@@ -250,6 +255,12 @@ Infine ricordarsi di salvare
 * attivare `foowd_offerte`
 
 ### foowd_theme
+
+Innanzitutto occorre compilare le pagine con grunt.
+Spostarsi nella cartella di elgg, mod/foowd_theme e lanciare
+`npm install grunt`
+
+quindi
 
 * attivare `foowd_theme`
 
